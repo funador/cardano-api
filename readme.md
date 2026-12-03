@@ -24,6 +24,21 @@ const myCardanoFunc = async address => {
 myCardanoFunc({address})
 ```
 
+### TypeScript
+
+Type declarations are included. Each method takes a typed query object and resolves with the
+explorer response, `{ Right: result }` or `{ Left: errorMessage }`. The result type defaults to
+`any`; pass your own type if you want one:
+
+```ts
+import cardano = require('cardano-api')
+
+cardano.address<{ caAddress: string }>({ address })
+  .then(data => {
+    if ('Right' in data) console.log(data.Right.caAddress)
+  })
+```
+
 # Endpoints
 
 #### cardano.address() - [/api/addresses/summary/{address}](https://cardanodocs.com/technical/explorer/api/#path--api-addresses-summary--address-)

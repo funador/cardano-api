@@ -3,6 +3,7 @@
   "version": "0.0.6",
   "description": "Node wrapper for the Cardano Explorer API",
   "main": "lib/cardano.js",
+  "types": "lib/cardano.d.ts",
   "scripts": {
     "test": "mocha"
   },
